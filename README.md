@@ -7,6 +7,23 @@ The fork is supposed to compile with the latest MinGW on Windows, GCC on Linux, 
 
 ## Building
 
+### Linux
+
+On Debian 13, install the build dependencies and build out of tree:
+
+```bash
+sudo apt install build-essential flex bison texinfo libncurses-dev \
+  libreadline-dev zlib1g-dev libexpat1-dev pkg-config
+
+mkdir build
+cd build
+../configure --target=i586-pc-msdosdjgpp --disable-werror --without-python
+make -j"$(nproc)"
+```
+
+The resulting executable is `gdb/gdb`. It should link against ncurses 6
+on Debian 13, rather than legacy ncurses 5.
+
 ### macOS
 Install `autoconf` via brew, `Xcode` from the app store. Then:
 
